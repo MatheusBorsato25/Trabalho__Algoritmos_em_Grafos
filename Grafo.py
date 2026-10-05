@@ -241,7 +241,7 @@ class Grafo:
     def mostrar_matriz_adjacencia(self) -> None:
         matriz = self._matriz_adjacencia()
 
-        print("\nMatriz de adjacências:\n")
+        print("\nMatriz de Adjacência:\n")
         # Cabeçalho:
         print(" ", end="\t")
         for v in self.vertices:
@@ -272,13 +272,5 @@ class Grafo:
         self.mostrar_matriz_adjacencia()
  
         print("=" * 60)
-
- 
-    def __repr__(self) -> str:
-        if self.orientado:
-            tipo = "orientado"
-        else:
-            tipo = "não orientado"
-        return f"Grafo {tipo}:\nV = {self.vertices}\nE = {self.retorna_arestas()}"
     
     
