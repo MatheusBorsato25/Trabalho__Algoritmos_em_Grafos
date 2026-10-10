@@ -60,8 +60,25 @@ if __name__ == "__main__":
     ]
 
     grafo = Grafo(True, vertices, arestas)
-
     DFS(grafo)
     resultado_dfs(grafo)
+
+    # Reseta a variável global para o outro teste:
+    tempo = 0
+    
+    # Exercício 14 da Lista:
+    vertices2 = list(range(1, 14))
+    # Para começar com dfs_visit(7) igual pede no enunciado:
+    vertices2[0], vertices2[6] = vertices2[6], vertices2[0]
+    arestas2 = [
+        (1, 2), (1, 4), (1, 5), (2, 3), (3, 6), (3, 7),
+        (4, 5), (5, 12), (5, 13), (6, 7), (6, 13),
+        (7, 8), (7, 10), (8, 9), (8, 10), (9, 11),
+        (10, 11), (12, 13),
+    ]
+
+    grafo2 = Grafo(False, vertices2, arestas2)
+    DFS(grafo2)
+    resultado_dfs(grafo2)
     
     
