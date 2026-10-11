@@ -12,7 +12,10 @@ class Cor(Enum):
 
 
 def DFS(grafo: Grafo) -> None:
-
+    
+    global tempo
+    tempo = 0
+    
     for u in grafo.get_vertices():
         grafo.set_atributo_vertice(u, "cor", Cor.BRANCO)
         grafo.set_atributo_vertice(u, "pai", None)
@@ -62,9 +65,6 @@ if __name__ == "__main__":
     grafo = Grafo(True, vertices, arestas)
     DFS(grafo)
     resultado_dfs(grafo)
-
-    # Reseta a variável global para o outro teste:
-    tempo = 0
     
     # Exercício 14 da Lista:
     vertices2 = list(range(1, 14))
