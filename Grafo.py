@@ -5,7 +5,7 @@ type Tipo_Vertice = str | int
 # Aresta -> união de dois vértices:
 type Tipo_Aresta = tuple[Tipo_Vertice, Tipo_Vertice]
 # Tipos de dados possíveis para um atributo de um vértice/aresta:
-type Tipo_Atributo = str | int | float | Enum
+type Tipo_Atributo = str | int | float | Enum | None
 
 class Grafo:
     """

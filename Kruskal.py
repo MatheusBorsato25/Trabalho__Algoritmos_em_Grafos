@@ -26,8 +26,8 @@ class Conjuntos_Kruskal:
         # Muda a referência dos vértices no conjunto V:
         for vertice in conjunto_v:
             self.conjuntos[vertice] = conjunto_u
-            
-            
+
+
 
 def kruskal(grafo: Grafo, pesos: dict[Tipo_Aresta, int]) -> list[Tipo_Aresta]:
     
