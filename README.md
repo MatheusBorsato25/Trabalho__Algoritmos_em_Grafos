@@ -16,7 +16,7 @@
 
 | Arquivo | Descrição |
 |---------|-----------|
-| `Grafo.py` | Classe `Grafo`: representação computacional (lista de adjacência), com suporte a grafos orientados e não orientados e a atributos em vértices e arestas. |
+| `Grafo.py` | Representação computacional de um grafo por lista de adjacência, com suporte a grafos orientados e não orientados e a atributos em vértices e arestas. |
 | `BFS.py` | Busca em Largura (BFS). |
 | `DFS.py` | Busca em Profundidade (DFS).|
 | `Ordenacao_Topologica.py` | Ordenação topológica, baseada no DFS (apenas para grafos orientados). |
