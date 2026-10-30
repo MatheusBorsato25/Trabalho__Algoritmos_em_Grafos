@@ -22,3 +22,7 @@
 | `Ordenacao_Topologica.py` | Ordenação topológica, baseada no DFS (apenas para grafos orientados). |
 | `Kruskal.py` | Árvore geradora mínima pelo algoritmo de Kruskal. |
 | `Prim.py` | Árvore geradora mínima pelo algoritmo de Prim. |
+| `Dijkstra.py` | Caminho mínimo de origem única. |
+| `Bellman_Ford.py` | Caminho mínimo de origem única com arestas de peso negativo. |
+| `Floyd_Warshall.py` | Caminho mínimo de todos os pares. |
+
