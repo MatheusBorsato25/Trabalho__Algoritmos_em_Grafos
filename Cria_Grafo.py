@@ -79,7 +79,11 @@ def cria_grafo(arquivo: TextIO) -> Grafo:
             assert isinstance(y2, (int, float))
             assert isinstance(z2, (int, float))
 
-            if calcular_distancia(x1, y1, z1, x2, y2, z2) < 1000:
+            distancia = calcular_distancia(x1, y1, z1, x2, y2, z2)
+            if distancia < 1000:
                 grafo.adicionar_aresta(vertices[i], vertices[j])
+                grafo.set_atributo_aresta(
+                    vertices[i], vertices[j], "Distancia", distancia
+                )
 
     return grafo
