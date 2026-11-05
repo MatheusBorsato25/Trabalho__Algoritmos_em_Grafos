@@ -1,4 +1,5 @@
 from Cria_Grafo import cria_grafo
+from Exibe_Grafo import exibe_grafo
 
 
 def main():
@@ -7,6 +8,8 @@ def main():
         grafo = cria_grafo(arquivo=arquivo)
 
         print(grafo.get_vertices())
+
+        exibe_grafo(grafo)
 
 
 if __name__ == "__main__":
