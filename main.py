@@ -1,6 +1,6 @@
 from Cria_Grafo import cria_grafo
-from Exibe_Grafo import exibe_grafo
 
+from Exibe_Grafo import ExibirGrafo
 
 def main():
 
@@ -9,7 +9,9 @@ def main():
 
         print(grafo.get_vertices())
 
-        exibe_grafo(grafo)
+        exibe_grafo = ExibirGrafo(grafo)
+
+        exibe_grafo.exibe_grafo()
 
 
 if __name__ == "__main__":

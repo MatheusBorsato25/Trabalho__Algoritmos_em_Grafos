@@ -45,7 +45,7 @@ def cria_grafo(arquivo: TextIO) -> Grafo:
 
     lista_shrines: list[dict[str, str | float]] = json.load(arquivo)
 
-    grafo = Grafo()
+    grafo = Grafo(orientado=True)
 
     for shrine in lista_shrines:
         nome = shrine["name"]
@@ -81,9 +81,13 @@ def cria_grafo(arquivo: TextIO) -> Grafo:
 
             distancia = calcular_distancia(x1, y1, z1, x2, y2, z2)
             if distancia < 1000:
-                grafo.adicionar_aresta(vertices[i], vertices[j])
-                grafo.set_atributo_aresta(
-                    vertices[i], vertices[j], "Distancia", distancia
-                )
+                u = vertices[i]
+                v = vertices[j]
+
+                grafo.adicionar_aresta(u, v)
+                grafo.adicionar_aresta(v, u)
+
+                grafo.set_atributo_aresta(u, v, "Distancia", distancia)
+                grafo.set_atributo_aresta(v, u, "Distancia", distancia)
 
     return grafo
