@@ -49,7 +49,7 @@ def resultado_bfs(grafo: Grafo) -> None:
 
 
 if __name__ == "__main__":
-    
+
     # Exercício 10 da Lista:
     vertices = list(range(1, 14))
     arestas = [
@@ -63,5 +63,3 @@ if __name__ == "__main__":
 
     BFS(grafo, 7)
     resultado_bfs(grafo)
-    
-    

@@ -4,12 +4,12 @@ Infinito: float = float("inf")
 
 
 def extrai_minimo(grafo: Grafo, conjunto_vertices: list[Tipo_Vertice]) -> Tipo_Vertice:
-    
+
     chaves: list[int|float] = []
     for vertice in conjunto_vertices:
         chaves.append(grafo.get_atributo_vertice(vertice, "distancia"))
     menor_chave: int|float = min(chaves)
-    
+
     vertice_saida: Tipo_Vertice = 0
     for vertice in conjunto_vertices:
         if grafo.get_atributo_vertice(vertice, "distancia") == menor_chave:
@@ -17,16 +17,16 @@ def extrai_minimo(grafo: Grafo, conjunto_vertices: list[Tipo_Vertice]) -> Tipo_V
             vertice_saida = vertice
             break
     return vertice_saida
-    
 
 
-def dijkstra(grafo: Grafo, pesos: dict[Tipo_Aresta, int], vertice_inicial: Tipo_Vertice) -> list[Tipo_Aresta]:
-    
+
+def dijkstra(grafo: Grafo, pesos: dict[Tipo_Aresta, float], vertice_inicial: Tipo_Vertice) -> list[Tipo_Aresta]:
+
     # Inicializa os pesos em *grafo*:
     for aresta in pesos.keys():
         u, v = aresta
         grafo.set_atributo_aresta(u, v, "peso", pesos[aresta])
-    
+
     for u in grafo.get_vertices():
         grafo.set_atributo_vertice(u, "distancia", Infinito)
         grafo.set_atributo_vertice(u, "pai", None)
@@ -45,7 +45,7 @@ def dijkstra(grafo: Grafo, pesos: dict[Tipo_Aresta, int], vertice_inicial: Tipo_
             if grafo.get_atributo_vertice(v, "distancia") > (grafo.get_atributo_vertice(u, "distancia") + grafo.get_atributo_aresta(u, v, "peso")):
                 grafo.set_atributo_vertice(v, "pai", u)
                 grafo.set_atributo_vertice(v, "distancia", grafo.get_atributo_vertice(u, "distancia") + grafo.get_atributo_aresta(u, v, "peso"))
-    
+
     return arestas_saida
 
 
@@ -74,7 +74,7 @@ def resultado_dijkstra(grafo: Grafo, arestas_saida: list[Tipo_Aresta], origem: T
         chave_u: Tipo_Atributo = grafo.get_atributo_vertice(u, "distancia")
         pai_u: Tipo_Atributo = grafo.get_atributo_vertice(u, "pai")
         print(f"Vértice {u} -> Distancia: {chave_u}; Pai: {pai_u}")
-    
+
     print("\nCaminhos Mínimos:\n")
     for u in grafo.get_vertices():
         percurso = caminho(arestas_saida, origem, u) # u -> destino
@@ -90,7 +90,7 @@ def resultado_dijkstra(grafo: Grafo, arestas_saida: list[Tipo_Aresta], origem: T
     print()
 
 if __name__ == "__main__":
-    
+
     # Exercício 19 da Lista:
     vertices = ["a", "b", "c", "d", "e", "f", "g", "h", "i"]
     arestas = [
@@ -110,7 +110,7 @@ if __name__ == "__main__":
     vertice_inicial: Tipo_Vertice = "a"
     arestas_saida = dijkstra(grafo, pesos, vertice_inicial)
     resultado_dijkstra(grafo, arestas_saida, vertice_inicial)
-    
+
     # Teste com Vértices Inalcancáveis:
     vertices = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k"]
     arestas = [
@@ -129,7 +129,4 @@ if __name__ == "__main__":
     grafo = Grafo(False, vertices, arestas)
     vertice_inicial: Tipo_Vertice = "a"
     arestas_saida = dijkstra(grafo, pesos, vertice_inicial)
-    resultado_dijkstra(grafo, arestas_saida, vertice_inicial)   
-    
-    
-    
+    resultado_dijkstra(grafo, arestas_saida, vertice_inicial)
