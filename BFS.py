@@ -25,6 +25,9 @@ def BFS(grafo: Grafo, s: Tipo_Vertice) -> None:
     fila: list[Tipo_Vertice] = []
     fila.append(s)
 
+    arestas_arvore = []
+    ordem_descoberta = [s]
+
     while len(fila) != 0:
         u = fila.pop(0)
 
@@ -35,7 +38,12 @@ def BFS(grafo: Grafo, s: Tipo_Vertice) -> None:
                 grafo.set_atributo_vertice(v, "cor", Cor.CINZA)
                 fila.append(v)
 
+                arestas_arvore.append((u, v))
+                ordem_descoberta.append(v)
+
         grafo.set_atributo_vertice(u, "cor", Cor.PRETO)
+
+    return arestas_arvore, ordem_descoberta
 
 
 def resultado_bfs(grafo: Grafo) -> None:

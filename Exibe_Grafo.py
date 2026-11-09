@@ -6,6 +6,8 @@ from Dijkstra import dijkstra
 from Grafo import Grafo, Tipo_Aresta
 from Prim import prim
 from Kruskal import kruskal
+from BFS import BFS
+from DFS import DFS
 
 
 
@@ -261,6 +263,72 @@ class ExibirGrafo:
         texto = f"Kruskal - Vértices: {qtd_vertices} | Distância Total: {peso_total}"
         self.canvas.create_text(800, 40, text=texto, fill="#00FF00", font=("Roboto", 16, "bold"), tags="texto_resultado")
 
+    def executar_bfs(self, event):
+        # Vertice inicial
+        self.solicitar_vertices(1, lambda vertices: self.mostrar_resultado_bfs(vertices[0]))
+
+    def mostrar_resultado_bfs(self, origem: str):
+
+            arestas_arvore, ordem_visita = BFS(self.grafo, origem)
+            arestas_pesos = self.extrair_arestas()
+
+            distancia_total = 0 
+
+            for u, v in arestas_arvore:
+                peso = arestas_pesos.get((u, v)) or arestas_pesos.get((v, u), 0)
+                distancia_total += peso
+
+                if (u, v) in self.arestas_linhas:
+                    self.canvas.itemconfig(self.arestas_linhas[(u, v)], fill="#00FF00", width=3)
+                elif (v, u) in self.arestas_linhas:
+                    self.canvas.itemconfig(self.arestas_linhas[(v, u)], fill="#00FF00", width=3)
+
+            
+            qtd_vertices = len(ordem_visita)
+
+            texto_final = f"BFS - Vértices visitados: {qtd_vertices} | Distância percorrida: {distancia_total}"
+            
+            
+            self.canvas.create_text(800, 45, text=texto_final, fill="#00FF00", font=("Roboto", 14, "bold"), justify=tk.CENTER, tags="texto_resultado")
+
+
+            # Lista de descoberta     
+            caminho_str = " -> ".join(map(str, ordem_visita))
+            texto_lista = f"Ordem de Descoberta (BFS):\n{caminho_str}"
+
+            self.canvas.create_rectangle(100, 840, 1500, 930, fill="#2b2b2b", outline="#00FFFF", width=2, tags='texto_resultado')
+            
+            self.canvas.create_text(800, 885, text=texto_lista, fill="#00FFFF", font=("Roboto", 6, "bold"), width=1350, justify=tk.CENTER, tags="texto_resultado")
+
+
+
+    def executar_dfs(self, event):
+        self.solicitar_vertices(1, lambda vertices: self.mostrar_resultado_dfs(vertices[0]))    
+
+    def mostrar_resultado_dfs(self, origem: str):
+        
+        arestas_pesos = self.extrair_arestas()
+        
+        arestas_arvore, ordem_visita, qtd_vertices, distancia_total = DFS(self.grafo, origem, arestas_pesos)
+
+        for u, v in arestas_arvore:
+            if (u, v) in self.arestas_linhas:
+                self.canvas.itemconfig(self.arestas_linhas[(u, v)], fill="#00FF00", width=3)
+            elif (v, u) in self.arestas_linhas:
+                self.canvas.itemconfig(self.arestas_linhas[(v, u)], fill="#00FF00", width=3)
+
+        texto_topo = f"DFS - Vértices visitados: {qtd_vertices} | Distância percorrida: {distancia_total}"
+        
+        self.canvas.create_text(800, 45, text=texto_topo, fill="#00FF00", font=("Roboto", 14, "bold"),  justify=tk.CENTER, tags="texto_resultado")
+
+        # Lista de descoberta
+        caminho_str = " -> ".join(map(str, ordem_visita))
+        texto_rodape = f"Ordem de Descoberta (DFS):\n{caminho_str}"
+
+        self.canvas.create_rectangle(100, 840, 1500, 930, fill="#2b2b2b", outline="#00FFFF", width=2, tags='texto_resultado')
+
+        self.canvas.create_text(800, 885, text=texto_rodape, fill="#00FFFF", font=("Roboto", 12, "bold"), width=1350, justify=tk.CENTER, tags="texto_resultado")
+
     def exibe_grafo(self):
         
         # Botões
@@ -286,8 +354,8 @@ class ExibirGrafo:
         prim = self.canvas.create_image(1100, 750, image=botao_prim, anchor="nw")
 
         self.canvas.tag_bind(bellman, "<Button-1>", lambda event: self.executar_bellman(event))
-        self.canvas.tag_bind(bfs, "<Button-1>", lambda event: self.executar_bellman(event))
-        self.canvas.tag_bind(dfs, "<Button-1>", lambda event: self.executar_bellman(event))
+        self.canvas.tag_bind(bfs, "<Button-1>", lambda event: self.executar_bfs(event))
+        self.canvas.tag_bind(dfs, "<Button-1>", lambda event: self.executar_dfs(event))
         self.canvas.tag_bind(dijkstra, "<Button-1>", lambda event: self.executar_dijkstra(event))
         self.canvas.tag_bind(floyd, "<Button-1>", lambda event: self.executar_bellman(event))
         self.canvas.tag_bind(kruskal, "<Button-1>", lambda event: self.executar_kruskal(event))
