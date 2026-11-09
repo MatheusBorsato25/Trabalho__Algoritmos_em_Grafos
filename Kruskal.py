@@ -48,15 +48,21 @@ def kruskal(grafo: Grafo, pesos: dict[Tipo_Aresta, int]) -> list[Tipo_Aresta]:
         pesos_arestas.append((peso, (u, v)))
     # Ordena em formato crescente pelo primeiro elemento da tupla (pesos das arestas):
     pesos_arestas.sort() 
-    
+
+    peso_total = 0
+    vertices_visitados = set()
+
     for aresta in pesos_arestas:
         u, v = aresta[1]
         if conjuntos_kruskal.find_set(u) is not conjuntos_kruskal.find_set(v):
             arestas_saida.append((u, v))
             conjuntos_kruskal.union(u, v)
+
+            peso_total += aresta[0]
+            vertices_visitados.add(u)
+            vertices_visitados.add(v)
     
-    return arestas_saida
-    
+    return arestas_saida, peso_total, len(vertices_visitados)
 
 
 def resultado_kruskal(grafo: Grafo, arestas_saida: list[Tipo_Aresta]) -> None:

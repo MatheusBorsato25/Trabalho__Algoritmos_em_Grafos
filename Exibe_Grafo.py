@@ -4,6 +4,8 @@ from typing import Callable
 from Bellman_Ford import bellman_ford, caminho
 from Dijkstra import dijkstra
 from Grafo import Grafo, Tipo_Aresta
+from Prim import prim
+from Kruskal import kruskal
 
 
 
@@ -163,6 +165,7 @@ class ExibirGrafo:
                 fill="white",
                 width=1
             )
+        self.canvas.delete('texto_resultado')
 
        
     def executar_bellman(self, event):
@@ -174,6 +177,7 @@ class ExibirGrafo:
                 vertices[1],
             )
         )
+
 
     def mostrar_resultado_bellman(self, origem, destino):
         arestas = self.extrair_arestas()
@@ -221,6 +225,41 @@ class ExibirGrafo:
             self.canvas.itemconfig(self.arestas_linhas[(vertice, novo_vertice)], fill="#00FF00", width=3)
             vertice = novo_vertice
 
+    def executar_prim(self, event):
+        self.canvas.delete('texto_resultado')
+        self.solicitar_vertices(1, lambda vertices: self.mostrar_resultado_prim(vertices[0]))
+
+    def mostrar_resultado_prim(self, origem: str):
+
+        arestas_pesos = self.extrair_arestas()
+        
+        arestas_mst, peso_total, qtd_vertices = prim(self.grafo, arestas_pesos, origem)
+
+        for u, v in arestas_mst:
+            if (u, v) in self.arestas_linhas:
+                self.canvas.itemconfig(self.arestas_linhas[(u, v)], fill="#00FF00", width=3)
+            elif (v, u) in self.arestas_linhas:
+                self.canvas.itemconfig(self.arestas_linhas[(v, u)], fill="#00FF00", width=3)
+
+        texto = f"Vértices: {qtd_vertices} | Distância Total: {peso_total}"
+        self.canvas.create_text(800, 40, text=texto, fill="#00FF00", font=("Roboto", 16, "bold"), tags="texto_resultado")
+
+    def executar_kruskal(self, event):
+        self.solicitar_vertices(0, lambda _: self.mostrar_resultado_kruskal())
+
+    def mostrar_resultado_kruskal(self):
+        arestas_pesos = self.extrair_arestas()
+        
+        arestas_mst, peso_total, qtd_vertices = kruskal(self.grafo, arestas_pesos)
+
+        for u, v in arestas_mst:
+            if (u, v) in self.arestas_linhas:
+                self.canvas.itemconfig(self.arestas_linhas[(u, v)], fill="#00FF00", width=3)
+            elif (v, u) in self.arestas_linhas:
+                self.canvas.itemconfig(self.arestas_linhas[(v, u)], fill="#00FF00", width=3)
+
+        texto = f"Kruskal - Vértices: {qtd_vertices} | Distância Total: {peso_total}"
+        self.canvas.create_text(800, 40, text=texto, fill="#00FF00", font=("Roboto", 16, "bold"), tags="texto_resultado")
 
     def exibe_grafo(self):
         
@@ -251,8 +290,8 @@ class ExibirGrafo:
         self.canvas.tag_bind(dfs, "<Button-1>", lambda event: self.executar_bellman(event))
         self.canvas.tag_bind(dijkstra, "<Button-1>", lambda event: self.executar_dijkstra(event))
         self.canvas.tag_bind(floyd, "<Button-1>", lambda event: self.executar_bellman(event))
-        self.canvas.tag_bind(kruskal, "<Button-1>", lambda event: self.executar_bellman(event))
-        self.canvas.tag_bind(prim, "<Button-1>", lambda event: self.executar_bellman(event))
+        self.canvas.tag_bind(kruskal, "<Button-1>", lambda event: self.executar_kruskal(event))
+        self.canvas.tag_bind(prim, "<Button-1>", lambda event: self.executar_prim(event))
 
         coords = self.extrai_coordenadas()
 

@@ -31,6 +31,8 @@ def prim(grafo: Grafo, pesos: dict[Tipo_Aresta, int], vertice_inicial: Tipo_Vert
         grafo.set_atributo_vertice(u, "chave", Infinito)
         grafo.set_atributo_vertice(u, "pai", None)
 
+
+
     grafo.set_atributo_vertice(vertice_inicial, "chave", 0)
     # Cria uma cópia para não alterar o grafo original:
     conjunto_vertices: list[Tipo_Vertice] = grafo.get_vertices()[:]
@@ -45,8 +47,16 @@ def prim(grafo: Grafo, pesos: dict[Tipo_Aresta, int], vertice_inicial: Tipo_Vert
             if v in conjunto_vertices and grafo.get_atributo_aresta(u, v, "peso") < grafo.get_atributo_vertice(v, "chave"):
                 grafo.set_atributo_vertice(v, "pai", u)
                 grafo.set_atributo_vertice(v, "chave", grafo.get_atributo_aresta(u, v, "peso"))
+
+    peso_total = 0
+    vertices_visitados = set([vertice_inicial])
+
+    for pai, filho in arestas_saida:
+        peso_total += grafo.get_atributo_aresta(pai, filho, "peso")
+        vertices_visitados.add(pai)
+        vertices_visitados.add(filho)
     
-    return arestas_saida
+    return arestas_saida, peso_total, len(vertices_visitados)
     
 
 def resultado_prim(grafo: Grafo, arestas_saida: list[Tipo_Aresta]) -> None:
