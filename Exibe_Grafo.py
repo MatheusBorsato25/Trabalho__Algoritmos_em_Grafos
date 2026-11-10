@@ -8,6 +8,7 @@ from Prim import prim
 from Kruskal import kruskal
 from BFS import BFS
 from DFS import DFS
+from Floyd_Warshall import floyd_warshall, caminho
 
 
 
@@ -327,7 +328,94 @@ class ExibirGrafo:
 
         self.canvas.create_rectangle(100, 840, 1500, 930, fill="#2b2b2b", outline="#00FFFF", width=2, tags='texto_resultado')
 
-        self.canvas.create_text(800, 885, text=texto_rodape, fill="#00FFFF", font=("Roboto", 12, "bold"), width=1350, justify=tk.CENTER, tags="texto_resultado")
+        self.canvas.create_text(800, 885, text=texto_rodape, fill="#00FFFF", font=("Roboto", 6, "bold"), width=1350, justify=tk.CENTER, tags="texto_resultado")
+
+
+    def executar_floyd(self, event):
+        
+        self.solicitar_vertices(2,lambda vertices: self.mostrar_resultado_floyd(vertices[0], vertices[1]))
+
+    def mostrar_resultado_floyd(self, origem: str, destino: str):
+            
+            arestas_pesos = self.extrair_arestas()
+            
+            
+            matriz_caminhos_minimos, matriz_pais = floyd_warshall(self.grafo, arestas_pesos)
+
+            vertices_do_grafo = self.grafo.get_vertices()
+            percurso = caminho(vertices_do_grafo, matriz_pais, origem, destino)
+
+            if not percurso:
+                self.canvas.create_text(800, 40, text="O caminho selecionado não existe", fill='red', font=("Roboto", 16, 'bold'), tags='texto_erro')
+                return
+
+            i = vertices_do_grafo.index(origem)
+            j = vertices_do_grafo.index(destino)
+            distancia = matriz_caminhos_minimos[i][j]
+           
+            arestas_caminho = list(zip(percurso, percurso[1:]))
+            for u, v in arestas_caminho:
+                if (u, v) in self.arestas_linhas:
+                    self.canvas.itemconfig(self.arestas_linhas[(u, v)], fill="#00FF00", width=3)
+                elif (v, u) in self.arestas_linhas:
+                    self.canvas.itemconfig(self.arestas_linhas[(v, u)], fill="#00FF00", width=3)
+
+    
+            texto_topo = f"Floyd-Warshall - Distância: {distancia:.2f}"
+        
+            self.canvas.create_rectangle(550, 15, 1050, 75, fill="#2b2b2b", outline="#00FF00", width=2, tags='texto_resultado')
+            self.canvas.create_text(800, 45, text=texto_topo, fill="#00FF00", font=("Roboto", 14, "bold"), justify=tk.CENTER, tags="texto_resultado")
+
+           
+            caminho_str = " -> ".join(map(str, percurso))
+            texto_lista = f"Caminho Mínimo (Floyd-Warshall):\n{caminho_str}"
+
+            self.canvas.create_rectangle(100, 840, 1500, 930, fill="#2b2b2b", outline="#00FFFF", width=2, tags='texto_resultado')
+            
+            self.canvas.create_text(800, 885, text=texto_lista, fill="#00FFFF", font=("Roboto", 8, "bold"), width=1350, justify=tk.CENTER, tags="texto_resultado")
+
+            # Matriz de Caminhos Mínimos
+            janela_matriz = tk.Toplevel(self.root)
+            janela_matriz.title("Matriz de Caminhos Mínimos - Floyd-Warshall")
+            janela_matriz.geometry("1000x600")
+            janela_matriz.configure(bg="#1e1e1e")
+
+            texto_matriz = "Matriz de Caminhos Mínimos (Todos os Vértices):\n\n"
+            
+            cabecalho = "     " + "".join([f"{str(vertices_do_grafo[col])[:4]:>12}" for col in range(len(vertices_do_grafo))])
+            texto_matriz += cabecalho + "\n"
+            
+            for linha in range(len(vertices_do_grafo)):
+                linha_str = f"{str(vertices_do_grafo[linha])[:4]:>4} " 
+                for coluna in range(len(vertices_do_grafo)):
+                    valor = matriz_caminhos_minimos[linha][coluna]
+                    if valor == float("inf"):
+                        linha_str += f"{'INF':>12}"
+                    else:
+                        linha_str += f"{valor:>12.2f}"
+                texto_matriz += linha_str + "\n"
+
+            scrollbar_y = tk.Scrollbar(janela_matriz)
+            scrollbar_y.pack(side=tk.RIGHT, fill=tk.Y)
+
+            scrollbar_x = tk.Scrollbar(janela_matriz, orient=tk.HORIZONTAL)
+            scrollbar_x.pack(side=tk.BOTTOM, fill=tk.X)
+
+            caixa_texto = tk.Text(
+            janela_matriz, 
+            bg="#1e1e1e", 
+            fg="#00FFFF", 
+            font=("Courier", 10, "bold"), 
+            wrap=tk.NONE, 
+            yscrollcommand=scrollbar_y.set,
+            xscrollcommand=scrollbar_x.set
+        )
+            caixa_texto.insert(tk.END, texto_matriz)
+            caixa_texto.config(state=tk.DISABLED) 
+            caixa_texto.pack(expand=True, fill=tk.BOTH, padx=10, pady=10)
+            
+            scrollbar_y.config(command=caixa_texto.yview)
+            scrollbar_x.config(command=caixa_texto.xview)
 
     def exibe_grafo(self):
         
@@ -357,7 +445,7 @@ class ExibirGrafo:
         self.canvas.tag_bind(bfs, "<Button-1>", lambda event: self.executar_bfs(event))
         self.canvas.tag_bind(dfs, "<Button-1>", lambda event: self.executar_dfs(event))
         self.canvas.tag_bind(dijkstra, "<Button-1>", lambda event: self.executar_dijkstra(event))
-        self.canvas.tag_bind(floyd, "<Button-1>", lambda event: self.executar_bellman(event))
+        self.canvas.tag_bind(floyd, "<Button-1>", lambda event: self.executar_floyd(event))
         self.canvas.tag_bind(kruskal, "<Button-1>", lambda event: self.executar_kruskal(event))
         self.canvas.tag_bind(prim, "<Button-1>", lambda event: self.executar_prim(event))
 
