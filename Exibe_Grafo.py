@@ -1,14 +1,14 @@
 import tkinter as tk
 from typing import Callable
 
-from Bellman_Ford import bellman_ford, caminho
+from Bellman_Ford import bellman_ford, caminho_bellman_ford
 from Dijkstra import dijkstra
 from Grafo import Grafo, Tipo_Aresta
 from Prim import prim
 from Kruskal import kruskal
 from BFS import BFS
 from DFS import DFS
-from Floyd_Warshall import floyd_warshall, caminho
+from Floyd_Warshall import floyd_warshall, caminho_floyd_warshall
 
 
 
@@ -31,7 +31,6 @@ class ExibirGrafo:
         self.canvas = tk.Canvas(self.root, width=1600, height=956, background="#FFFFFF")
     
         self.canvas.pack()
-    
         self.moldura = tk.PhotoImage(file="imagens/overlay-sheikah.png")
         self.fundo_azul = tk.PhotoImage(file="imagens/fundo.png")
         self.mapa = tk.PhotoImage(file="imagens/mapa.png")
@@ -190,7 +189,7 @@ class ExibirGrafo:
             self.canvas.create_text(800, 40, text="O caminho selecionado não existe", fill='red', font=("Roboto", 16, 'bold'), tags='texto_erro')
             return
 
-        vertices = caminho(arestas, origem, destino)
+        vertices = caminho_bellman_ford(arestas, origem, destino)
 
         if len(vertices) == 0:
             self.canvas.create_text(800, 40, text="O caminho selecionado não existe", fill='red', font=("Roboto", 16, 'bold'), tags='texto_erro')
@@ -343,7 +342,7 @@ class ExibirGrafo:
             matriz_caminhos_minimos, matriz_pais = floyd_warshall(self.grafo, arestas_pesos)
 
             vertices_do_grafo = self.grafo.get_vertices()
-            percurso = caminho(vertices_do_grafo, matriz_pais, origem, destino)
+            percurso = caminho_floyd_warshall(vertices_do_grafo, matriz_pais, origem, destino)
 
             if not percurso:
                 self.canvas.create_text(800, 40, text="O caminho selecionado não existe", fill='red', font=("Roboto", 16, 'bold'), tags='texto_erro')

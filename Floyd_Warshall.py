@@ -42,7 +42,7 @@ def floyd_warshall(grafo: Grafo, pesos: dict[Tipo_Aresta, int]) -> tuple[list[li
     return matriz_caminhos_minimos, matriz_pais
 
 
-def caminho(vertices: list[Tipo_Vertice], matriz_pais: list[list[int|None]], origem: Tipo_Vertice, destino: Tipo_Vertice) -> list[Tipo_Vertice]:
+def caminho_floyd_warshall(vertices: list[Tipo_Vertice], matriz_pais: list[list[int|None]], origem: Tipo_Vertice, destino: Tipo_Vertice) -> list[Tipo_Vertice]:
     i: int = vertices.index(origem)
     j: int = vertices.index(destino)
 
@@ -68,7 +68,7 @@ def resultado_floyd_warshall(grafo: Grafo, matriz_caminhos_minimos: list[list[in
         for v in vertices:
             if u == v:
                 continue
-            percurso = caminho(vertices, matriz_pais, u, v)
+            percurso = caminho_floyd_warshall(vertices, matriz_pais, u, v)
             if percurso == []:
                 print(f"{u} -> {v}: inalcançável.")
             else:

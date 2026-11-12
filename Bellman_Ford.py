@@ -37,7 +37,7 @@ def bellman_ford(grafo: Grafo, pesos: dict[Tipo_Aresta, float], vertice_inicial:
     return arestas_saida, True
 
 
-def caminho(arestas_saida: list[Tipo_Aresta], origem: Tipo_Vertice, destino: Tipo_Vertice) -> list[Tipo_Vertice]:
+def caminho_bellman_ford(arestas_saida: list[Tipo_Aresta], origem: Tipo_Vertice, destino: Tipo_Vertice) -> list[Tipo_Vertice]:
     # A chave é o filho e o valor é o pai:
     pais: dict[Tipo_Vertice, Tipo_Vertice] = {}
     for u, v in arestas_saida:
@@ -65,7 +65,7 @@ def resultado_bellman_ford(grafo: Grafo, arestas_saida: list[Tipo_Aresta], orige
 
     print("\nCaminhos Mínimos:\n")
     for u in grafo.get_vertices():
-        percurso = caminho(arestas_saida, origem, u) # u -> destino
+        percurso = caminho_bellman_ford(arestas_saida, origem, u) # u -> destino
         if percurso == []:
             print(f"{u} é inalcançável a partir de {origem}.")
         else:
