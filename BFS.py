@@ -1,5 +1,5 @@
 from enum import Enum, auto
-from Grafo import Grafo, Tipo_Vertice
+from Grafo import Grafo, Tipo_Vertice, Tipo_Aresta
 
 Infinito: float = float("inf")
 
@@ -9,7 +9,7 @@ class Cor(Enum):
     CINZA = auto()
     PRETO = auto()
 
-def BFS(grafo: Grafo, s: Tipo_Vertice) -> None:
+def BFS(grafo: Grafo, s: Tipo_Vertice) -> tuple[list[Tipo_Aresta], list[Tipo_Vertice]]:
 
     for u in grafo.get_vertices():
         if u != s:

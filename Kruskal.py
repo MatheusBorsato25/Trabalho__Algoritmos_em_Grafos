@@ -29,7 +29,7 @@ class Conjuntos_Kruskal:
 
 
 
-def kruskal(grafo: Grafo, pesos: dict[Tipo_Aresta, int]) -> list[Tipo_Aresta]:
+def kruskal(grafo: Grafo, pesos: dict[Tipo_Aresta, int]) -> tuple[list[Tipo_Aresta], float, int]:
     
     conjuntos_kruskal: Conjuntos_Kruskal = Conjuntos_Kruskal()
     
@@ -96,7 +96,7 @@ if __name__ == "__main__":
     }
 
     grafo = Grafo(False, vertices, arestas)
-    arestas_saida = kruskal(grafo, pesos)
+    arestas_saida = kruskal(grafo, pesos)[0]
     resultado_kruskal(grafo, arestas_saida)
     
     

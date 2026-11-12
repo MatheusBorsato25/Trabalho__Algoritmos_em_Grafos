@@ -20,7 +20,7 @@ def extrai_minimo(grafo: Grafo, conjunto_vertices: list[Tipo_Vertice]) -> Tipo_V
     
 
 
-def prim(grafo: Grafo, pesos: dict[Tipo_Aresta, int], vertice_inicial: Tipo_Vertice) -> list[Tipo_Aresta]:
+def prim(grafo: Grafo, pesos: dict[Tipo_Aresta, int], vertice_inicial: Tipo_Vertice) -> tuple[list[Tipo_Aresta], float, int]:
     
     # Inicializa os pesos em *grafo*:
     for aresta in pesos.keys():
@@ -97,7 +97,7 @@ if __name__ == "__main__":
     }
 
     grafo = Grafo(False, vertices, arestas)
-    arestas_saida = prim(grafo, pesos, "a")
+    arestas_saida = prim(grafo, pesos, "a")[0]
     resultado_prim(grafo, arestas_saida)
     
     
