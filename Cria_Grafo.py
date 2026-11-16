@@ -60,7 +60,6 @@ def cria_grafo(arquivo: TextIO) -> Grafo:
 
     vertices = grafo.get_vertices()
 
-    vertices.sort()
     for i in range(len(vertices)):
         x1 = grafo.get_atributo_vertice(vertices[i], "x")
         y1 = grafo.get_atributo_vertice(vertices[i], "y")
