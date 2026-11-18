@@ -406,7 +406,7 @@ class ExibirGrafo:
             peso = arestas_pesos.get((u, v)) or arestas_pesos.get((v, u), 0)
             distancia_total += peso
 
-        self.animar_arestas(arestas_arvore, ao_terminar= lambda: self.mostrar_janela_resultado("DFS", ordem_visita, distancia_total))
+        self.animar_arestas(arestas_arvore, ao_terminar= lambda: self.mostrar_janela_resultado("BFS", ordem_visita, distancia_total))
         
         qtd_vertices = len(ordem_visita)
 
@@ -427,14 +427,14 @@ class ExibirGrafo:
 
     def executar_dfs(self, event):
         
-        self.mostrar_resultado_dfs()
+        self.solicitar_vertices(1, lambda vertices: self.mostrar_resultado_dfs(vertices[0]))
 
-    def mostrar_resultado_dfs(self):
+    def mostrar_resultado_dfs(self, origem: str):
 
         self.limpar_resultado()
         arestas_pesos = self.extrair_arestas()
         
-        arestas_arvore, ordem_visita, qtd_vertices, distancia_total = DFS(self.grafo, pesos=arestas_pesos)
+        arestas_arvore, ordem_visita, qtd_vertices, distancia_total = DFS(self.grafo, origem, arestas_pesos)
 
         self.animar_arestas(arestas_arvore, ao_terminar=lambda: self.mostrar_janela_resultado("DFS", ordem_visita, round(distancia_total, 2)))
 
