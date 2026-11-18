@@ -1,5 +1,6 @@
 import json
 import math
+import random
 from typing import TextIO, TypedDict
 
 from Grafo import Grafo
@@ -45,7 +46,7 @@ def cria_grafo(arquivo: TextIO) -> Grafo:
 
     lista_shrines: list[dict[str, str | float]] = json.load(arquivo)
 
-    grafo = Grafo(orientado=True)
+    grafo = Grafo(orientado=False)
 
     for shrine in lista_shrines:
         nome = shrine["name"]
@@ -84,9 +85,41 @@ def cria_grafo(arquivo: TextIO) -> Grafo:
                 v = vertices[j]
 
                 grafo.adicionar_aresta(u, v)
-                grafo.adicionar_aresta(v, u)
-
                 grafo.set_atributo_aresta(u, v, "Distancia", distancia)
-                grafo.set_atributo_aresta(v, u, "Distancia", distancia)
 
     return grafo
+
+
+def cria_grafo_orientado(grafo: Grafo) -> Grafo:
+    """
+    Transforma *grafo* em uma grafo orientado,
+    seguindo uma regra de orientação com base
+    em aleatoriedade.
+    """
+    
+    vertices = grafo.get_vertices()
+    ordem = vertices.copy()
+    # Embaralha sempre do mesmo jeito:
+    random.Random(42).shuffle(ordem)
+
+    posicao = {}
+    for i in range(len(ordem)):
+        posicao[ordem[i]] = i
+
+    grafo_orientado = Grafo(orientado=True)
+    
+    for v in vertices:
+        grafo_orientado.adicionar_vertice(v)
+        grafo_orientado.set_atributo_vertice(v, "x", grafo.get_atributo_vertice(v, "x"))
+        grafo_orientado.set_atributo_vertice(v, "y", grafo.get_atributo_vertice(v, "y"))
+        grafo_orientado.set_atributo_vertice(v, "z", grafo.get_atributo_vertice(v, "z"))
+
+    for u, v in grafo.retorna_arestas():
+        # Sempre orienta pela lista de posição dos vértices gerada aleatoriamente:
+        if posicao[u] > posicao[v]:
+            u, v = v, u
+        grafo_orientado.adicionar_aresta(u, v)
+        grafo_orientado.set_atributo_aresta(u, v, "Distancia", grafo.get_atributo_aresta(u, v, "Distancia"))
+
+    return grafo_orientado
+

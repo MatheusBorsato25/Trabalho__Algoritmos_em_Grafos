@@ -4,6 +4,7 @@ from typing import Callable
 from Bellman_Ford import bellman_ford, caminho_bellman_ford
 from Dijkstra import dijkstra
 from Dijkstra import caminho as caminho_dijkstra
+from Cria_Grafo import cria_grafo_orientado
 from Grafo import Grafo, Tipo_Aresta
 from Prim import prim
 from Kruskal import kruskal
@@ -48,10 +49,10 @@ class ExibirGrafo:
         self.vertices_imagens = {}
         self.arestas_linhas: dict[Tipo_Aresta, int] = {}
 
+
     def extrair_arestas(self) -> dict[Tipo_Aresta, float]:
         arestas: dict[Tipo_Aresta, float] = {}
         
-
         for origem in self.grafo.get_vertices():
             for destino in self.grafo.get_adjacentes_vertice(origem):
 
@@ -61,10 +62,25 @@ class ExibirGrafo:
 
                 arestas[(origem, destino)] = peso
              
-
         return arestas
 
 
+    def grafo_bidirecional(self) -> Grafo:
+
+        bidirecional = Grafo(orientado=True)
+
+        for u in self.grafo.get_vertices():
+            bidirecional.adicionar_vertice(u)
+
+        for u in self.grafo.get_vertices():
+            for v in self.grafo.get_adjacentes_vertice(u):
+                bidirecional.adicionar_aresta(u, v)
+                bidirecional.set_atributo_aresta(
+                    u, v, "Distancia", self.grafo.get_atributo_aresta(u, v, "Distancia")
+                )
+
+        return bidirecional
+    
     def extrai_coordenadas(self):
 
         lista = []
@@ -216,7 +232,7 @@ class ExibirGrafo:
             if ao_terminar is not None:
                 ao_terminar()
 
-    def mostrar_janela_resultado(self, algoritmo, ordem_visita, distancia):
+    def mostrar_janela_resultado(self, algoritmo, ordem_visita, distancia, rotulo_peso: str):
         janela = tk.Toplevel(self.root)
 
         janela.title(f"Resultado - {algoritmo}")
@@ -231,12 +247,13 @@ class ExibirGrafo:
             bg="#0A0A0A"
         ).pack(pady=15)
 
+        texto = f"Vértices visitados: {len(ordem_visita)}"
+        if distancia is not None:
+            texto += f"\n{rotulo_peso}: {round(float(distancia), 2)}"
+            
         tk.Label(
             janela,
-            text=(
-                f"Vértices visitados: {len(ordem_visita)}\n"
-                f"Peso da árvore: {round(distancia, 2) if isinstance(distancia, float) else ""}"
-            ),
+            text=texto,
             font=("Roboto", 12),
             fg="white",
             bg="#0A0A0A"
@@ -277,7 +294,7 @@ class ExibirGrafo:
 
     def mostrar_resultado_bellman(self, origem, destino):
         arestas = self.extrair_arestas()
-        arestas, sucesso = bellman_ford(self.grafo, arestas, origem)
+        arestas, sucesso = bellman_ford(self.grafo_bidirecional(), arestas, origem)
 
         if not sucesso:
             self.canvas.create_text(640, 40, text="O caminho selecionado não existe", fill='red', font=("Roboto", 16, 'bold'), tags='texto_erro')
@@ -293,15 +310,13 @@ class ExibirGrafo:
 
         arestas_caminho: list[Tipo_Aresta] = list(zip(vertices, vertices[1:]))
 
-        arestas_caminho = list(zip(vertices, vertices[1:]))
-
         distancia = 0
 
         for aresta in arestas_caminho:
             # self.canvas.itemconfig(self.arestas_linhas[aresta], width=3, fill="#00FF00")
             distancia += self.grafo.get_atributo_aresta(aresta[0], aresta[1], "Distancia")
 
-        self.animar_arestas(arestas_caminho, ao_terminar=lambda: self.mostrar_janela_resultado("Bellman-Ford", vertices, round(distancia, 2)))
+        self.animar_arestas(arestas_caminho, ao_terminar=lambda: self.mostrar_janela_resultado("Bellman-Ford", vertices, round(distancia, 2), "Distância total"))
 
         self.canvas.delete("bloqueio")
 
@@ -342,7 +357,7 @@ class ExibirGrafo:
             vertice = novo_vertice
 
         arestas.reverse()
-        self.animar_arestas(arestas, ao_terminar=lambda: self.mostrar_janela_resultado("Dijkstra", caminho, distancia))
+        self.animar_arestas(arestas, ao_terminar=lambda: self.mostrar_janela_resultado("Dijkstra", caminho, distancia, "Distância total"))
 
         self.canvas.delete("bloqueio")
 
@@ -359,11 +374,14 @@ class ExibirGrafo:
         
         arestas_mst, peso_total, qtd_vertices = prim(self.grafo, arestas_pesos, origem)
 
-        vertices = [origem]
-        for _, v in arestas_mst:
-            vertices.append(v)
+        vertices = []
+        for u, v in arestas_mst:
+            if u is not None and u not in vertices:
+                vertices.append(u)
+            if v is not None and v not in vertices:
+                vertices.append(v)
 
-        self.animar_arestas(arestas_mst, ao_terminar=lambda: self.mostrar_janela_resultado("Prim", vertices, round(peso_total, 2)))
+        self.animar_arestas(arestas_mst, ao_terminar=lambda: self.mostrar_janela_resultado("Prim", vertices, round(peso_total, 2), "Peso da árvore"))
 
         texto = f"Vértices: {qtd_vertices} | Distância Total: {round(peso_total, 2)}"
         self.canvas.create_text(640, 40, text=texto, fill="#00FF00", font=("Roboto", 16, "bold"), tags="texto_resultado")
@@ -380,11 +398,14 @@ class ExibirGrafo:
         
         arestas_mst, peso_total, qtd_vertices = kruskal(self.grafo, arestas_pesos)
         
-        vertices = [arestas_mst[0][0]]
-        for _, v in arestas_mst:
-            vertices.append(v)
+        vertices = []
+        for u, v in arestas_mst:
+            if u not in vertices:
+                vertices.append(u)
+            if v not in vertices:
+                vertices.append(v)
 
-        self.animar_arestas(arestas_mst, ao_terminar=lambda: self.mostrar_janela_resultado("Kruskal", vertices, round(peso_total, 2)))
+        self.animar_arestas(arestas_mst, ao_terminar=lambda: self.mostrar_janela_resultado("Kruskal", vertices, round(peso_total, 2), "Peso da árvore"))
 
         texto = f"Kruskal - Vértices: {qtd_vertices} | Distância Total: {round(peso_total, 2)}"
         self.canvas.create_text(640, 40, text=texto, fill="#00FF00", font=("Roboto", 16, "bold"), tags="texto_resultado")
@@ -406,7 +427,7 @@ class ExibirGrafo:
             peso = arestas_pesos.get((u, v)) or arestas_pesos.get((v, u), 0)
             distancia_total += peso
 
-        self.animar_arestas(arestas_arvore, ao_terminar= lambda: self.mostrar_janela_resultado("BFS", ordem_visita, distancia_total))
+        self.animar_arestas(arestas_arvore, ao_terminar= lambda: self.mostrar_janela_resultado("BFS", ordem_visita, distancia_total, "Distância total"))
         
         qtd_vertices = len(ordem_visita)
 
@@ -436,7 +457,7 @@ class ExibirGrafo:
         
         arestas_arvore, ordem_visita, qtd_vertices, distancia_total = DFS(self.grafo, origem, arestas_pesos)
 
-        self.animar_arestas(arestas_arvore, ao_terminar=lambda: self.mostrar_janela_resultado("DFS", ordem_visita, round(distancia_total, 2)))
+        self.animar_arestas(arestas_arvore, ao_terminar=lambda: self.mostrar_janela_resultado("DFS", ordem_visita, round(distancia_total, 2), "Distância total"))
 
         texto_topo = f"DFS - Vértices visitados: {qtd_vertices} | Distância percorrida: {round(distancia_total, 2)}"
         
@@ -460,7 +481,7 @@ class ExibirGrafo:
             
         arestas_pesos = self.extrair_arestas()
         
-        matriz_caminhos_minimos, matriz_pais = floyd_warshall(self.grafo, arestas_pesos)
+        matriz_caminhos_minimos, matriz_pais = floyd_warshall(self.grafo_bidirecional(), arestas_pesos)
 
         vertices_do_grafo = self.grafo.get_vertices()
         percurso = caminho_floyd_warshall(vertices_do_grafo, matriz_pais, origem, destino)
@@ -544,9 +565,9 @@ class ExibirGrafo:
 
         self.limpar_resultado()
         
-        ordem_saida = ordenacao_topologica(self.grafo)
+        ordem_saida = ordenacao_topologica(cria_grafo_orientado(self.grafo))
             
-        self.mostrar_janela_resultado("Ordenação Topológica", ordem_saida, distancia=None)
+        self.mostrar_janela_resultado("Ordenação Topológica", ordem_saida, None, "Distância total")
 
     def exibe_grafo(self):
         

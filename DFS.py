@@ -25,8 +25,12 @@ def DFS(grafo: Grafo, vertice_inicial: Tipo_Vertice = None, pesos: dict = None) 
     distancia_total = 0
 
     lista_vertices: list[Tipo_Vertice] = grafo.get_vertices()
-    indice_vertice_inicial: int = lista_vertices.index(vertice_inicial)
-    lista_vertices[0], lista_vertices[indice_vertice_inicial] = lista_vertices[indice_vertice_inicial], lista_vertices[0]
+    
+    if vertice_inicial is None:
+        vertice_inicial = lista_vertices[0]
+    
+    lista_vertices.remove(vertice_inicial)
+    lista_vertices.insert(0, vertice_inicial)
     
     for u in lista_vertices:
         grafo.set_atributo_vertice(u, "cor", Cor.BRANCO)

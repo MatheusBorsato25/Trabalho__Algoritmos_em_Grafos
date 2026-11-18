@@ -39,7 +39,7 @@ class Grafo:
         return self.orientado
 
     def get_vertices(self) -> list[Tipo_Vertice]:
-        return self.vertices
+        return self.vertices[:]
 
     def get_lista_adjacencia(self) -> dict[Tipo_Vertice, list[Tipo_Vertice]]:
         return self.lista_adjacencia
@@ -55,7 +55,7 @@ class Grafo:
         if u not in self.vertices:
             print(f"Vértice {u} não existe no grafo.")
             return []
-        return self.lista_adjacencia[u]
+        return self.lista_adjacencia[u][:]
 
 
     def get_atributo_vertice(self, u: Tipo_Vertice, nome: str) -> Tipo_Atributo | None:
