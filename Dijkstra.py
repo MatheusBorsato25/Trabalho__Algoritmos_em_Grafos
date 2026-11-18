@@ -79,14 +79,14 @@ def resultado_dijkstra(grafo: Grafo, arestas_saida: list[Tipo_Aresta], origem: T
     for u in grafo.get_vertices():
         percurso = caminho(arestas_saida, origem, u) # u -> destino
         if percurso == []:
-            print(f"{u} é inalcançável a partir de {origem}.")
+            print(f"{u} é inalcançável a partir de {origem}\n")
         else:
             distancia: int|float = grafo.get_atributo_vertice(u, "distancia")
             vertices_texto: list[str] = []
             for vertice in percurso:
                 vertices_texto.append(str(vertice))
             texto_caminho: str = " -> ".join(vertices_texto)
-            print(f"{u}: {texto_caminho} (distância = {distancia})")
+            print(f"{u}: {texto_caminho} (distância = {distancia})\n")
     print()
 
 if __name__ == "__main__":
