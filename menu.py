@@ -1,11 +1,11 @@
-from Cria_Grafo import cria_grafo, cria_grafo_orientado
-from Grafo import Grafo
-from BFS import BFS, resultado_bfs
-from DFS import DFS, resultado_dfs
-from Ordenacao_Topologica import ordenacao_topologica, resultado_ordenacao_topologica
-from Kruskal import kruskal, resultado_kruskal
-from Prim import prim, resultado_prim
-from Dijkstra import dijkstra, resultado_dijkstra
+from modelagem.Cria_Grafo import cria_grafo, cria_grafo_orientado
+from algoritmos.Grafo import Grafo
+from algoritmos.BFS import BFS, resultado_bfs
+from algoritmos.DFS import DFS, resultado_dfs
+from algoritmos.Ordenacao_Topologica import ordenacao_topologica, resultado_ordenacao_topologica
+from algoritmos.Kruskal import kruskal, resultado_kruskal
+from algoritmos.Prim import prim, resultado_prim
+from algoritmos.Dijkstra import dijkstra, resultado_dijkstra
 import copy
 
 def escolhe_vertice(grafo: Grafo, quantidade: int) -> str | tuple[str, str] | None:
@@ -102,8 +102,10 @@ def menu(grafo: Grafo) -> None:
             
 if __name__ == "__main__":
     
-    with open("shrines.json", "r") as arquivo:
+    with open("modelagem/shrines.json", "r") as arquivo:
         grafo: Grafo = cria_grafo(arquivo)
+        print(grafo.num_vertices())
+        print(grafo.num_arestas())
     
     menu(grafo)
     

@@ -3,7 +3,7 @@ import math
 import random
 from typing import TextIO, TypedDict
 
-from Grafo import Grafo
+from algoritmos.Grafo import Grafo
 
 
 class Vertice(TypedDict):

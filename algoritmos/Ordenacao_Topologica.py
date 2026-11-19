@@ -1,5 +1,5 @@
-from Grafo import Grafo, Tipo_Vertice, Tipo_Atributo
-from DFS import DFS
+from algoritmos.Grafo import Grafo, Tipo_Vertice, Tipo_Atributo
+from algoritmos.DFS import DFS
 
 
 def ordenacao_topologica(grafo: Grafo) -> list[Tipo_Vertice] | None:

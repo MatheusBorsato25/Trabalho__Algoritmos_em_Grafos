@@ -1,4 +1,4 @@
-from Grafo import Grafo, Tipo_Vertice, Tipo_Aresta, Tipo_Atributo
+from algoritmos.Grafo import Grafo, Tipo_Vertice, Tipo_Aresta, Tipo_Atributo
 
 Infinito: float = float("inf")
 

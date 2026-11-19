@@ -1,10 +1,9 @@
-from Cria_Grafo import cria_grafo
-
-from Exibe_Grafo import ExibirGrafo
+from modelagem.Cria_Grafo import cria_grafo
+from modelagem.Exibe_Grafo import ExibirGrafo
 
 def main():
 
-    with open("shrines.json", "r") as arquivo:
+    with open("modelagem/shrines.json", "r") as arquivo:
         grafo = cria_grafo(arquivo=arquivo)
 
         print(grafo.get_vertices())

@@ -1,7 +1,7 @@
 from enum import Enum, auto
 from typing import Tuple
 
-from Grafo import Grafo, Tipo_Aresta, Tipo_Vertice
+from algoritmos.Grafo import Grafo, Tipo_Aresta, Tipo_Vertice
 
 # Variável global:
 tempo: int = 0

@@ -1,17 +1,17 @@
 import tkinter as tk
 from typing import Callable
 
-from Bellman_Ford import bellman_ford, caminho_bellman_ford
-from Dijkstra import dijkstra
-from Dijkstra import caminho as caminho_dijkstra
-from Cria_Grafo import cria_grafo_orientado
-from Grafo import Grafo, Tipo_Aresta
-from Prim import prim
-from Kruskal import kruskal
-from BFS import BFS
-from DFS import DFS
-from Floyd_Warshall import floyd_warshall, caminho_floyd_warshall
-from Ordenacao_Topologica import ordenacao_topologica
+from algoritmos.Bellman_Ford import bellman_ford, caminho_bellman_ford
+from algoritmos.Dijkstra import dijkstra
+from algoritmos.Dijkstra import caminho as caminho_dijkstra
+from modelagem.Cria_Grafo import cria_grafo_orientado
+from algoritmos.Grafo import Grafo, Tipo_Aresta
+from algoritmos.Prim import prim
+from algoritmos.Kruskal import kruskal
+from algoritmos.BFS import BFS
+from algoritmos.DFS import DFS
+from algoritmos.Floyd_Warshall import floyd_warshall, caminho_floyd_warshall
+from algoritmos.Ordenacao_Topologica import ordenacao_topologica
 
 
 def converter_coordenadas(x, z):

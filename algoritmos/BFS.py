@@ -1,5 +1,5 @@
 from enum import Enum, auto
-from Grafo import Grafo, Tipo_Vertice, Tipo_Aresta
+from algoritmos.Grafo import Grafo, Tipo_Vertice, Tipo_Aresta
 
 Infinito: float = float("inf")
 
