@@ -104,8 +104,6 @@ if __name__ == "__main__":
     
     with open("modelagem/shrines.json", "r") as arquivo:
         grafo: Grafo = cria_grafo(arquivo)
-        print(grafo.num_vertices())
-        print(grafo.num_arestas())
     
     menu(grafo)
     
