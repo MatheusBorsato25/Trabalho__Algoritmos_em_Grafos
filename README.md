@@ -12,7 +12,18 @@
 |João Paulo Moraes Macedo|139392|
 |Matheus Henrique Borsato|138246|
 
-## Arquivos
+## Estrutura do projeto
+
+```
+.
+├── algoritmos/
+├── imagens/
+├── modelagem/
+├── main.py
+└── menu.py
+```
+
+### Pasta `algoritmos/`
 
 | Arquivo | Descrição |
 |---------|-----------|
@@ -26,3 +37,21 @@
 | `Bellman_Ford.py` | Caminho mínimo de origem única com arestas de peso negativo. |
 | `Floyd_Warshall.py` | Caminho mínimo de todos os pares. |
 
+### Pasta `imagens/`
+
+Contém as imagens utilizadas pela interface gráfica.
+
+### Pasta `modelagem/`
+
+| Arquivo | Descrição |
+|---------|-----------|
+| `Cria_Grafo.py` | Criação do grafo dos Shrines a partir do arquivo `shrines.json`. |
+| `Exibe_Grafo.py` | Interface gráfica em Tkinter, que exibe o grafo sobre o mapa do jogo. |
+| `shrines.json` | Lista dos Shrines e suas coordenadas reais. |
+
+### Pasta principal
+
+| Arquivo | Descrição |
+|---------|-----------|
+| `main.py` | Abre a interface gráfica em Tkinter. É a forma recomendada de executar o trabalho. |
+| `menu.py` | Execução dos algoritmos diretamente pelo terminal, com os resultados apresentados em texto. |
